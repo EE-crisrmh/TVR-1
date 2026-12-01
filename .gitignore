@@ -27,3 +27,6 @@ build/
 *-cache.lib
 fp-info-cache
 _autosave-*
+
+# Ground station output
+software/ground/logs/
