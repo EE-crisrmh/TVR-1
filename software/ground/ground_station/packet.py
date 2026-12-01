@@ -1,6 +1,6 @@
 """Telemetry packet decoder: the ground-side mirror of firmware/src/telemetry.c.
 
-The format is specified in docs/packet_spec.md. decode() turns one packet's
+The format is specified in software/docs/packet_spec.md. decode() turns one packet's
 text into a Packet, or raises PacketError with a short `reason` code so the
 caller can count dropped packets by cause.
 """

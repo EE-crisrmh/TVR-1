@@ -29,7 +29,7 @@
  * changes. Values from the team lead (2026-10-21), based on the G61W motor;
  * may change once the IMU and barometer are chosen. */
 
-/* PAD -> BOOST: axial acceleration above this (g). Motor gives ~6-7 g. */
+/* PAD -> BOOST: axial acceleration above this (g). G61W gives roughly 5 g average, ~7 g peak at 1.15 kg loaded. */
 #define LAUNCH_ACCEL_THRESHOLD_G          3.0f
 #define LAUNCH_HOLD_MS                    50u
 

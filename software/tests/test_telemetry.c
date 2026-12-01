@@ -35,7 +35,7 @@ void test_widest_packet_fits_the_radio(void)
 
 void test_state_numbers_match_the_spec(void)
 {
-    /* docs/packet_spec.md fixes these numbers; reordering the enum would
+    /* software/docs/packet_spec.md fixes these numbers; reordering the enum would
      * silently change what the ground station shows. */
     TEST_ASSERT_EQUAL_INT(0, STATE_PAD);
     TEST_ASSERT_EQUAL_INT(1, STATE_BOOST);

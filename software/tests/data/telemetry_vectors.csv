@@ -1,5 +1,5 @@
 # Golden telemetry vectors, shared by tests/test_telemetry.c (encode)
-# and ground/tests/test_packet.py (decode). See docs/packet_spec.md.
+# and ground/tests/test_packet.py (decode). See software/docs/packet_spec.md.
 # Format: seq,time_ms,state,altitude_m,max_altitude_m,pitch_deg,yaw_deg,battery_v|packet
 0,0,0,0.0,nan,0.0,0.0,7.40|$TVR,1,0,0,0,0,,0,0,7400*1260
 42,1234,1,51.47,51.47,2.0,-1.5,7.312|$TVR,1,42,1234,1,515,515,20,-15,7312*D87C

@@ -1,6 +1,6 @@
 /*
  * telemetry.h - telemetry packet encoder and send schedule. The format is
- * specified in docs/packet_spec.md (DRAFT until Yusuf and Samantha sign
+ * specified in software/docs/packet_spec.md (DRAFT until Yusuf and Samantha sign
  * off).
  *
  * A packet is one line of plain ASCII text, e.g.
@@ -23,7 +23,7 @@
 #define TELEMETRY_VERSION       1u
 
 /* Longest possible packet, in characters (no terminator): every field at
- * its widest. See docs/packet_spec.md. */
+ * its widest. See software/docs/packet_spec.md. */
 #define TELEMETRY_MAX_LEN       60u
 
 /* Field ranges after scaling. Values outside are clamped to the limit. */

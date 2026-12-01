@@ -1,6 +1,6 @@
 /*
  * telemetry.c - telemetry packet encoder. See telemetry.h and
- * docs/packet_spec.md.
+ * software/docs/packet_spec.md.
  *
  * Builds the text by hand instead of with snprintf: printf-family calls
  * aren't allowed in firmware/src, and this keeps the output identical on
