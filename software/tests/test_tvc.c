@@ -1,10 +1,10 @@
 /*
  * Tests for running the gimbal PIDs in BOOST only (tvc.c).
  *
- * The MATLAB match test reuses tests/data/pid_test_vectors.csv: the vectors
+ * The MATLAB match test reuses simulation/pid/pid_test_vectors.csv: the vectors
  * give the error, and since error = 0 - angle, the angle fed in is -error.
  *
- * Run from the repo root (make test does this) so the CSV path resolves.
+ * Run from software/ (make test does this) so the CSV path resolves.
  */
 #include <math.h>
 #include <stdio.h>
@@ -13,7 +13,7 @@
 #include "config.h"
 #include "tvc.h"
 
-#define VECTORS_PATH     "tests/data/pid_test_vectors.csv"
+#define VECTORS_PATH     "../simulation/pid/pid_test_vectors.csv"
 #define VECTORS_ROWS     2001
 #define DT               0.001f
 #define MATCH_TOLERANCE  1e-4f
@@ -110,7 +110,7 @@ void test_nan_angle_centres_gimbal_and_leaves_pids_alone(void)
 void test_boost_matches_matlab_test_vectors(void)
 {
     FILE *f = fopen(VECTORS_PATH, "r");
-    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " VECTORS_PATH " (run from the repo root)");
+    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " VECTORS_PATH " (run from software/)");
 
     step(STATE_PAD, 0.0f, 0.0f);
     float t, err_p, err_y, ref_p, ref_y, max_err = 0.0f;

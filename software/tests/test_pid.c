@@ -2,10 +2,10 @@
  * Tests for the gimbal PID controller (pid.c).
  *
  * Unit tests check each term and the cone limit by hand. The match test
- * feeds the team lead's MATLAB test vectors (tests/data/pid_test_vectors.csv)
+ * feeds the team lead's MATLAB test vectors (simulation/pid/pid_test_vectors.csv)
  * through two PIDs + the cone limit and checks every output against MATLAB.
  *
- * Run from the repo root (make test does this) so the CSV path resolves.
+ * Run from software/ (make test does this) so the CSV path resolves.
  */
 #include <math.h>
 #include <stdio.h>
@@ -14,7 +14,7 @@
 #include "config.h"
 #include "pid.h"
 
-#define VECTORS_PATH       "tests/data/pid_test_vectors.csv"
+#define VECTORS_PATH       "../simulation/pid/pid_test_vectors.csv"
 #define VECTORS_ROWS       2001
 #define VECTORS_DT         0.001f   /* step used to make the vectors */
 #define MATCH_TOLERANCE    1e-4f    /* degrees */
@@ -124,7 +124,7 @@ void test_cone_limit_single_axis(void)
 void test_matches_matlab_test_vectors(void)
 {
     FILE *f = fopen(VECTORS_PATH, "r");
-    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " VECTORS_PATH " (run from the repo root)");
+    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " VECTORS_PATH " (run from software/)");
 
     PidController pitch, yaw;
     pid_init(&pitch, PID_KP, PID_KI, PID_KD);

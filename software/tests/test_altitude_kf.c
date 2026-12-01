@@ -11,8 +11,11 @@
  *
  * - The MATLAB match test feeds the same inputs as Ethan's RunFilter.m
  *   (the flight's altitude column, dt = 0.008 s on every step, starting at
- *   0 m) and compares against his output, tests/data/kf_vectors.csv.
- * Run from the repo root (make test does this) so the CSV paths resolve.
+ *   0 m) and compares against his output, tests/data/kf_vectors_v2.csv.
+ *   That is the output of DvKalman.m v2 (Oct 28), which this C filter
+ *   ports. simulation/sensor_fusion/kf_vectors.csv is Ethan's newer v3
+ *   (accelerometer input + attitude), not ported yet.
+ * Run from software/ (make test does this) so the CSV paths resolve.
  */
 #include <math.h>
 #include <stdio.h>
@@ -21,10 +24,10 @@
 #include "config.h"
 #include "altitude_kf.h"
 
-#define FLIGHT_PATH     "tests/data/Sensor_Fusion_OR_Data_updated.csv"
+#define FLIGHT_PATH     "../simulation/openrocket/sensor_fusion_or_data_updated.csv"
 #define FLIGHT_ROWS     680
 #define OR_APOGEE_S     7.64f
-#define VECTORS_PATH    "tests/data/kf_vectors.csv"
+#define VECTORS_PATH    "tests/data/kf_vectors_v2.csv"
 #define MATLAB_DT       0.008f   /* RunFilter.m: time(2) - time(1) of the flight file */
 
 static AltitudeKf kf;
@@ -97,7 +100,7 @@ void test_steady_altitude_settles_with_zero_velocity(void)
 void test_flight_replay_velocity_tracks_openrocket(void)
 {
     FILE *f = fopen(FLIGHT_PATH, "r");
-    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " FLIGHT_PATH " (run from the repo root)");
+    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " FLIGHT_PATH " (run from software/)");
 
     char line[512];
     float t, alt, vel_true, prev_t = -1.0f, apogee_cross_s = -1.0f;
@@ -141,8 +144,8 @@ void test_matches_matlab_kf_vectors(void)
 {
     FILE *flight = fopen(FLIGHT_PATH, "r");
     FILE *vectors = fopen(VECTORS_PATH, "r");
-    TEST_ASSERT_NOT_NULL_MESSAGE(flight, "can't open " FLIGHT_PATH " (run from the repo root)");
-    TEST_ASSERT_NOT_NULL_MESSAGE(vectors, "can't open " VECTORS_PATH " (run from the repo root)");
+    TEST_ASSERT_NOT_NULL_MESSAGE(flight, "can't open " FLIGHT_PATH " (run from software/)");
+    TEST_ASSERT_NOT_NULL_MESSAGE(vectors, "can't open " VECTORS_PATH " (run from software/)");
 
     char line[512];
     float t, alt, ref_pos, ref_vel, ref_p11, ref_p22;

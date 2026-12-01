@@ -1,6 +1,6 @@
 /*
  * pid.h - PID controller for the gimbal, ported from
- * Simulation/PID_sim_TwoAxis.m.
+ * simulation/pid/pid_sim.m (same controller in pid_sim_v1.2.m).
  *
  * One PidController per gimbal axis (pitch and yaw). Each update takes the
  * angle error in degrees and returns a deflection command in degrees.

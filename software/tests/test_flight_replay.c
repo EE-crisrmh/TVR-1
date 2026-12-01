@@ -14,7 +14,7 @@
  *  - The sim ends at ground hit, so a few seconds of lying still on the
  *    ground (1 g, same altitude) are added after the last row.
  *
- * Run from the repo root (make test does this) so the CSV path resolves.
+ * Run from software/ (make test does this) so the CSV path resolves.
  */
 #include <math.h>
 #include <stdint.h>
@@ -44,8 +44,8 @@ typedef struct {
 } FlightFile;
 
 static const FlightFile FLIGHTS[] = {
-    { "tests/data/openrocket_flight.csv",              795 },  /* original airframe */
-    { "tests/data/Sensor_Fusion_OR_Data_updated.csv",  680 },  /* updated airframe */
+    { "../simulation/openrocket/software_or_data.csv",          795 },  /* 3 in airframe (v1.0) */
+    { "../simulation/openrocket/software_or_data_updated.csv",  680 },  /* 4 in airframe (v1.1) */
 };
 
 static const FlightFile *flight;  /* the flight the current tests replay */
@@ -93,7 +93,7 @@ static void record_event(const char *name, float t_s)
 static void replay(void)
 {
     FILE *f = fopen(flight->path, "r");
-    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open flight CSV (run from the repo root)");
+    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open flight CSV (run from software/)");
 
     char line[512];  /* longest header line is ~270 bytes */
     char name[32];

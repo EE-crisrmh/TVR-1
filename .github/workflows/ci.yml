@@ -11,15 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build and run C unit tests
-        run: make test
+        run: make -C software test
       - name: Check the ground station's sample log matches the C encoder
-        run: make sample-log && git diff --exit-code ground/tests/data/sample_flight_raw.csv
+        run: make -C software sample-log && git diff --exit-code software/ground/tests/data/sample_flight_raw.csv
 
   ground-tests:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ground
+        working-directory: software/ground
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -60,7 +60,8 @@
 #define SENSOR_DROPOUT_RESET_MS           100u
 
 /* ---- Altitude Kalman filter ----------------------------------------------
- * From Ethan's DvKalman.m (Simulation/SensorFusion/). dt is the time
+ * From Ethan's DvKalman.m v2 (Oct 28; his newer v3 in
+ * simulation/sensor_fusion/ is not ported yet). dt is the time
  * between samples, passed in at run time. Process noise is computed from
  * dt each step: Q = ALT_KF_Q_SCALE * [dt^3/3, dt^2/2; dt^2/2, dt]. The
  * filter starts at the first barometer reading with zero velocity. */
@@ -69,7 +70,8 @@
 #define ALT_KF_P0                         5.0f   /* initial uncertainty (P = P0 * I) */
 
 /* ---- Gimbal PID ---------------------------------------------------------
- * Ported unchanged from Simulation/PID_sim_TwoAxis.m (team lead confirmed).
+ * Ported unchanged from simulation/pid/pid_sim.m (the controller is the
+ * same in pid_sim_v1.2.m; team lead confirmed).
  * The MATLAB notes call these starting-point gains, not yet tuned. Same
  * gains on both axes. The loop's dt is passed in at run time, since the
  * real rate depends on the IMU (the sim uses 1 kHz). */

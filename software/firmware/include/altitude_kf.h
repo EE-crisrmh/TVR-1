@@ -11,7 +11,7 @@
  *             x = x + K (z - H x),  P = P - K H P
  *
  * z is the measured altitude. The maths is identical to Ethan's
- * DvKalman.m (Simulation/SensorFusion/). The one difference: it starts at
+ * DvKalman.m v2 (Oct 28; v3 is not ported yet). The one difference: it starts at
  * the first barometer reading instead of 0 m (zero velocity in both),
  * which is the same thing when altitude is measured from the pad.
  */

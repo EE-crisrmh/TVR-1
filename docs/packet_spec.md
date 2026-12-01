@@ -1,7 +1,7 @@
 # TVR-1 Telemetry Packet — DRAFT v1
 
 **Status: draft.** This isn't final until the LoRa module is confirmed and Yusuf (ground station) and Samantha (flight computer) sign off below.
-Code: `firmware/src/telemetry.c` (encoder) and `ground/ground_station/packet.py` (decoder). Both are tested against the shared vectors in `tests/data/telemetry_vectors.csv`.
+Code: `software/firmware/src/telemetry.c` (encoder) and `software/ground/ground_station/packet.py` (decoder). Both are tested against the shared vectors in `software/tests/data/telemetry_vectors.csv`.
 
 ## Format
 

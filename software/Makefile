@@ -1,4 +1,4 @@
-# TVR-1 host build: compiles the firmware modules together with each Unity
+# TVR-1 host build (run from software/: make test): compiles the firmware modules together with each Unity
 # test file and runs them on the laptop or in CI. Uses the system compiler
 # (clang on macOS, gcc on Ubuntu CI). No STM32/HAL code is built here.
 
@@ -14,7 +14,7 @@ TEST_SRCS := $(wildcard tests/test_*.c)
 TEST_BINS := $(patsubst tests/%.c,$(BUILD_DIR)/%,$(TEST_SRCS))
 
 SAMPLE_LOG   := ground/tests/data/sample_flight_raw.csv
-SAMPLE_INPUT := tests/data/Sensor_Fusion_OR_Data_updated.csv
+SAMPLE_INPUT := ../simulation/openrocket/sensor_fusion_or_data_updated.csv
 
 .PHONY: test clean sample-log
 

@@ -6,7 +6,7 @@
  * exactly; ground/tests/test_packet.py checks Python decodes them back.
  * Their checksums came from Python's binascii.crc_hqx, not from this code.
  *
- * Run from the repo root (make test does this) so the CSV path resolves.
+ * Run from software/ (make test does this) so the CSV path resolves.
  */
 #include <math.h>
 #include <stdio.h>
@@ -74,7 +74,7 @@ void test_packet_is_printable_ascii_with_no_line_breaks(void)
 void test_encodes_golden_vectors(void)
 {
     FILE *f = fopen(VECTORS_PATH, "r");
-    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " VECTORS_PATH " (run from the repo root)");
+    TEST_ASSERT_NOT_NULL_MESSAGE(f, "can't open " VECTORS_PATH " (run from software/)");
 
     char line[256];
     int rows = 0;
