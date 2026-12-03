@@ -6,6 +6,8 @@ tvr-1 is a student-built, thrust-vector-controlled (tvc) model rocket with its o
 ## what it is
 
 Most model rockets steer with fins. tvr-1 steers by tilting its motor a few degrees (the "gimbal") to keep itself pointed straight up. A small computer on board reads its sensors, works out which way the rocket is leaning, and moves two servos to correct it many times a second. The team designs and builds every part of this itself: the airframe, the gimbal, the circuit boards, the radio link, the flight software and the ground station.
+<img width="905" height="630" alt="Screenshot 2026-12-03 at 3 09 25 AM" src="https://github.com/user-attachments/assets/dae7a642-8e80-4235-b5e4-2112e9984d85" />
+
 
 **mission:** launch it, recover it, and prove that a student team can build every system safely and properly.
 
