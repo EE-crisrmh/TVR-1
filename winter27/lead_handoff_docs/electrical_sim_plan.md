@@ -18,7 +18,7 @@ Ethan works mostly in writing: a short written update each week, and his designs
 | schedule and gates | Cris | tracker, gate dates, weekly written status |
 | budget and parts orders | Cris | prices Ethan's parts list, fits it to the Proxima budget request, places the orders |
 | recruiting and first tasks | Cris, with Ethan | open invitation and onboarding by Cris. Ethan writes the first task for any member who joins electrical or sims. |
-| reviews | Cris runs, Ethan writes | Cris sets the agenda and keeps notes and actions, Ethan writes a short technical summary for each review |
+| reviews | Cris & Ethan | Cris sets the agenda and keeps notes and actions, Ethan writes a short technical summary for each review |
 | outside world | Cris | Proxima board updates, sponsors, launch-site paperwork |
 
 ## how they work together
