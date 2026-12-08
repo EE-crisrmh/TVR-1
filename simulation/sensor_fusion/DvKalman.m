@@ -4,6 +4,7 @@ persistent H_p Q_p R_p x_p P_p  %_p for position
 persistent H_a Q_a R_a          %_a for attitude
 persistent x_tx P_tx x_ty P_ty  %_t for tilt x/y
 persistent firstRun
+persistent u_last gp_last gy_last
 
 
 if isempty(firstRun)
@@ -18,13 +19,21 @@ if isempty(firstRun)
   %attitude
   H_a = [1 0]; 
   R_a = 0.7^2;          % measurement noise variance
-  x_tx = [ 0 0 ]';      % initial tilt
-  x_ty = [ 0 0 ]';
+  x_tx = [ att_meas(1) 0 ]';      % initial tilt
+  x_ty = [ att_meas(2) 0 ]';
   P_tx = diag([5,1]);
   P_ty = diag([5,1]);
     
 end
 
+%asynch sensor timing
+if ~isnan(u)
+    u_last = u;
+end
+if ~any(isnan(gyro_rates))
+    gp_last = gyro_rates(1);
+    gy_last = gyro_rates(2);
+end
 
 A_p = [ 1 dt ;
         0 1  ];
@@ -44,15 +53,18 @@ Q_p = dt * [1, 0;
 
 % kalman filter algorithm for position
 
-xp_p = A_p * x_p + B_p * u;  
+xp_p = A_p * x_p + B_p * u_last;  
 Pp_p = A_p * P_p * A_p' + Q_p;    
 
-K_p = (Pp_p * H_p') / (H_p * Pp_p * H_p' + R_p); 
+if ~isnan(z)
+    K_p = (Pp_p * H_p') / (H_p * Pp_p * H_p' + R_p); 
+    x_p = xp_p + K_p * (z - H_p * xp_p);
+    P_p = Pp_p - K_p * H_p * Pp_p;   
+else
+    x_p = xp_p;
+    P_p = Pp_p;
+end
 
-x_p = xp_p + K_p * (z - H_p * xp_p);
-P_p = Pp_p - K_p * H_p * Pp_p;   
-
-  
 pos = x_p(1);
 vel = x_p(2);
 Px  = P_p ;
@@ -67,11 +79,11 @@ B_a = [dt;
 Q_a = dt * [0.1, 0;
             0, 0.05];
 
-pitch_rate  = -gyro_rates(1);    %deg/s
-yaw_rate    = gyro_rates(2);     %""
+pitch_rate  = -gp_last(1);    %deg/s
+yaw_rate    = gy_last;     %deg/s
 
 u_tx = pitch_rate * cosd(azimuth) - yaw_rate * sind(azimuth);
-u_ty = pitch_rate * sind(azimuth) - yaw_rate * cosd(azimuth);
+u_ty = -(pitch_rate * sind(azimuth) - yaw_rate * cosd(azimuth));
 
 %tilt X prediction
 xp_tx = A_a * x_tx + B_a * u_tx;
