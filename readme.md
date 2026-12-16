@@ -1,4 +1,4 @@
-# tvr-1
+# tvr-1 - test commit
 
 tvr-1 is a student-built, thrust-vector-controlled (tvc) model rocket with its own custom flight computer. This page explains what it is, how it started, where it is going and how the pieces fit. Who is responsible for what is in [ownership.md](ownership.md).
 <img width="1328" height="388" alt="Screenshot 2026-10-26 at 12 36 31 AM" src="https://github.com/user-attachments/assets/0754afb0-c499-42f7-9e8b-cb059344621b" />
