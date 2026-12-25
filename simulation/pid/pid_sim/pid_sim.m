@@ -31,10 +31,10 @@ clear; clc; close all;
 % 1. Load moment-of-inertia data (burn phase only)
 BURNOUT_TIME = 2.04;  % seconds, from OpenRocket event log
 
-fid = fopen('moment_of_inertia_tvr-1_data.csv', 'r');
+fid = fopen(fullfile('data', 'moment_of_inertia_tvr-1_data.csv'), 'r');
 % v1.1: clear error if the CSV is not in the current folder / name differs
 if fid == -1
-    error('Could not open moment_of_inertia_tvr-1_data.csv. Put it in the current folder (see the path bar) and check the file name matches exactly.');
+    error('Could not open moment_of_inertia_tvr-1_data.csv. It should be in simulation/pid/pid_sim/data/ and the script has to run from simulation/pid/pid_sim/ (see the path bar) and check the file name matches exactly.');
 end
 longitudinal_I = [];
 while true
@@ -220,7 +220,7 @@ ylabel('Combined deflection (deg)');
 xlabel('Time since ignition (s)');
 grid on;
 
-saveas(gcf, 'tvr1_pid_sim_2axis_matlab.png');
+saveas(gcf, fullfile('plots', 'tvr1_pid_sim_2axis_matlab.png'));
 
 fprintf('Final pitch angle at burnout: %.3f deg\n', pitch_deg_arr(end));
 fprintf('Final yaw angle at burnout: %.3f deg\n', yaw_deg_arr(end));
@@ -236,7 +236,7 @@ fprintf('Saved plot to tvr1_pid_sim_2axis_matlab.png\n');
 err_p = [-initial_pitch_deg, -pitch_deg_arr(1:end-1)];
 err_y = [-initial_yaw_deg,   -yaw_deg_arr(1:end-1)];
 M = [t_arr' err_p' err_y' defl_pitch_arr' defl_yaw_arr'];
-dlmwrite('pid_test_vectors.csv', M, 'precision', 12);
+dlmwrite(fullfile('..', 'test_vectors', 'pid_test_vectors.csv'), M, 'precision', 12);
 fprintf('Saved %d rows of test vectors to pid_test_vectors.csv\n', size(M,1));
 
 %% Local functions
