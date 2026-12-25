@@ -28,7 +28,7 @@ says BURNOUT at 2.04 s).
 v1.2: REAL THRUST CURVE. The thrust model used to be a simplified
 constant (peak 63.2 N, average 61.0 N, 0.15 s ramp). It now reads the
 Thrust column from the OpenRocket export
-(../openrocket/sensor_fusion_or_data_updated.csv): peak about 81 N at
+(../../openrocket/sensor_fusion_or_data_updated.csv): peak about 81 N at
 0.5 s, average about 55 N over the burn. USE_REAL_THRUST = false brings
 back the old simplified model for comparison. The controller, gains,
 cone limit, dt and initial disturbances are NOT changed. The test vector
@@ -41,10 +41,10 @@ clear; clc; close all;
 % 1. Load moment-of-inertia data (burn phase only)
 BURNOUT_TIME = 2.04;  % seconds, from OpenRocket event log
 
-fid = fopen('moment_of_inertia_tvr-1_data.csv', 'r');
+fid = fopen(fullfile('data', 'moment_of_inertia_tvr-1_data.csv'), 'r');
 % v1.1: clear error if the CSV is not in the current folder / name differs
 if fid == -1
-    error('Could not open moment_of_inertia_tvr-1_data.csv. Put it in the current folder (see the path bar) and check the file name matches exactly.');
+    error('Could not open moment_of_inertia_tvr-1_data.csv. It should be in simulation/pid/pid_sim/data/ and the script has to run from simulation/pid/pid_sim/ (see the path bar) and check the file name matches exactly.');
 end
 longitudinal_I = [];
 while true
@@ -87,7 +87,7 @@ off-axis avionics).
 % v1.2: choose the thrust model
 USE_REAL_THRUST    = true;   % true = OpenRocket thrust column, false = old simplified model
 WRITE_TEST_VECTORS = false;  % true = overwrite pid_test_vectors.csv at the end
-THRUST_CSV = fullfile('..', 'openrocket', 'sensor_fusion_or_data_updated.csv');
+THRUST_CSV = fullfile('..', '..', 'openrocket', 'sensor_fusion_or_data_updated.csv');
 
 % Old simplified model constants (used only when USE_REAL_THRUST is false)
 PEAK_THRUST = 63.2;   % Newtons
@@ -254,7 +254,7 @@ ylabel('Combined deflection (deg)');
 xlabel('Time since ignition (s)');
 grid on;
 
-saveas(gcf, 'tvr1_pid_sim_2axis_matlab.png');
+saveas(gcf, fullfile('plots', 'tvr1_pid_sim_2axis_matlab.png'));
 
 fprintf('Final pitch angle at burnout: %.3f deg\n', pitch_deg_arr(end));
 fprintf('Final yaw angle at burnout: %.3f deg\n', yaw_deg_arr(end));
@@ -283,7 +283,7 @@ if WRITE_TEST_VECTORS
     err_p = [-initial_pitch_deg, -pitch_deg_arr(1:end-1)];
     err_y = [-initial_yaw_deg,   -yaw_deg_arr(1:end-1)];
     M = [t_arr' err_p' err_y' defl_pitch_arr' defl_yaw_arr'];
-    dlmwrite('pid_test_vectors.csv', M, 'precision', 12);
+    dlmwrite(fullfile('..', 'test_vectors', 'pid_test_vectors.csv'), M, 'precision', 12);
     fprintf('Saved %d rows of test vectors to pid_test_vectors.csv\n', size(M,1));
 else
     fprintf('Test vector export skipped (WRITE_TEST_VECTORS is false)\n');
