@@ -1,0 +1,6 @@
+﻿MG996R (bench test),,,
+Condition,Low (A),High (A),Note
+idle ,0.01,0.14,
+moving (no load) ,0.24,0.39,
+moving (w/ load),0.56,1.13,
+stall at 6v ,2.5,3,Pulled from datasheet 2.5A at 6v 
