@@ -1,0 +1,52 @@
+name: hardware
+
+# checks every kicad board in hardware/ (erc + drc) and builds the
+# schematic pdf, gerbers, bom, step and 3d pictures as a download.
+
+on:
+  push:
+    branches: [main]
+    paths: ["hardware/**", ".github/workflows/hardware.yml"]
+  pull_request:
+    paths: ["hardware/**", ".github/workflows/hardware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  find-boards:
+    runs-on: ubuntu-latest
+    outputs:
+      boards: ${{ steps.find.outputs.boards }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        # a board is any folder hardware/<name>/ that holds <name>.kicad_pcb
+        run: |
+          boards=$(for d in hardware/*/; do n=$(basename "$d"); [ -f "$d$n.kicad_pcb" ] && echo "$n"; done | jq -Rnc '[inputs]')
+          echo "boards=$boards" >> "$GITHUB_OUTPUT"
+
+  kibot:
+    needs: find-boards
+    if: needs.find-boards.outputs.boards != '[]'
+    runs-on: ubuntu-latest
+    container: ghcr.io/inti-cmnb/kicad9_auto_full:1.9.1
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ${{ fromJSON(needs.find-boards.outputs.boards) }}
+    env:
+      BOARD: ${{ matrix.board }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: check the board and build outputs
+        shell: bash
+        run: |
+          cd "hardware/$BOARD"
+          kibot -c ../kibot.yaml -e "$BOARD.kicad_sch" -b "$BOARD.kicad_pcb" -d out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.board }}
+          path: hardware/${{ matrix.board }}/out

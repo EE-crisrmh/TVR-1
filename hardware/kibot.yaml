@@ -1,0 +1,64 @@
+# shared kibot config, used for every board in hardware/
+# ci runs it on every pull request that touches hardware/
+kibot:
+  version: 1
+
+preflight:
+  erc: true
+  drc: true
+  check_zone_fills: true
+
+outputs:
+  - name: schematic_pdf
+    comment: schematic as a pdf
+    type: pdf_sch_print
+    dir: schematic
+
+  - name: gerbers
+    comment: gerbers for the board house
+    type: gerber
+    dir: gerbers
+    layers: [copper, F.SilkS, B.SilkS, F.Mask, B.Mask, F.Paste, B.Paste, Edge.Cuts]
+
+  - name: drill
+    comment: drill files
+    type: excellon
+    dir: gerbers
+
+  - name: fab_zip
+    comment: gerbers and drill in one zip
+    type: compress
+    dir: fab
+    options:
+      format: ZIP
+      files:
+        - from_output: gerbers
+          dest: /
+        - from_output: drill
+          dest: /
+
+  - name: bom
+    comment: parts list
+    type: bom
+    dir: bom
+    options:
+      format: CSV
+
+  - name: step
+    comment: 3d model to import into onshape
+    type: step
+    dir: 3d
+
+  - name: render_top
+    comment: 3d picture, top
+    type: render_3d
+    dir: 3d
+    options:
+      view: top
+
+  - name: render_bottom
+    comment: 3d picture, bottom
+    type: render_3d
+    dir: 3d
+    options:
+      view: bottom
