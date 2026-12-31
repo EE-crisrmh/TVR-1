@@ -4,7 +4,7 @@ rng(101);
 lqr_dir = 'C:\Users\fizzi\OneDrive\Desktop\proxima\TVR-1\simulation\Gimbal_Control\lqr';
 addpath(lqr_dir);
 
-ctrl = LQR_Obj(fullfile(lqr_dir, 'NonLinear_sim_val.csv'), 0.055);
+ctrl = LQR_Obj(fullfile(lqr_dir, 'NonLinear_sim_val_H123W8.csv'), 0.055);
 ctrl.x_gimbal      = 0.930;
 ctrl.theta_max     = deg2rad(3);
 ctrl.theta_dot_max = deg2rad(15);
@@ -17,38 +17,42 @@ eskf.R_acc     = (0.08)^2 * eye(3);
 eskf.R_baro    = (1.0)^2;
 eskf.gate_baro = 9.0;
 
-dt        = 0.002;                    
-t_pad     = 5.0;                      
+dt        = 0.002;
+t_pad     = 5.0;
 t_burn    = ctrl.t_end - ctrl.t_start;
 t_end     = t_pad + t_burn;
 t         = (0:dt:t_end)';
 N         = length(t);
-baro_step = 10;                       
+baro_step = 10;
 
 g_ned = [0; 0; 9.80665];
 
 % True hardware biases (post-calibration residual accel bias + uncalibrated gyro bias)
 ba_true = [0.015; -0.010; 0.020];
-bg_true = deg2rad([0.4; -0.5; 0.3]); 
+bg_true = deg2rad([0.4; -0.5; 0.3]);
 
 sigma_a_sim    = 0.015;
-sigma_g_sim    = deg2rad(0.045);      
+sigma_g_sim    = deg2rad(0.045);
 sigma_baro_sim = 0.8;
 
-
-sigma_v     = 2.0;                   
-L_v         = 30.0;                   
+% Dryden turbulence settings
+sigma_v     = 2.0;
+L_v         = 30.0;
 v_wind_mean = 0.0;
 x_d1 = 0; x_d2 = 0;
 
 
-theta = deg2rad(2.5);
-q_true = [cos(theta/2); 0; sin(theta/2); 0];
-theta_dot = 0;
-delta     = 0;
-delta_est = 0;
-p_true    = [0; 0; 0];
-v_true    = [0; 0; 0];
+C_D = 0.6;
+
+%Plant State Initialization (tilted 2.5 deg on the launch rail)
+theta      = deg2rad(2.5);
+q_true     = [cos(theta/2); 0; sin(theta/2); 0];
+theta_dot  = 0;
+delta      = 0;
+delta_est  = 0;
+u_cmd_prev = 0;
+p_true     = [0; 0; 0];
+v_true     = [0; 0; 0];
 
 
 theta_true_log = zeros(N, 1);
@@ -62,33 +66,21 @@ vw_log         = zeros(N, 1);
 speed_true_log = zeros(N, 1);
 speed_est_log  = zeros(N, 1);
 
-
-liftoff_applied = false;
-
+%Flight Simulation
 for k = 2:N
     tk = t(k-1);
     in_flight = (tk >= t_pad);
+    R_tb = ESKF_Obj.quat2rotm_ned(q_true);
 
-   
     if ~in_flight
-        
+        a_true_b  = R_tb' * (-g_ned);
         a_net_ned = [0; 0; 0];
         w_true_b  = [0; 0; 0];
-        u_cmd     = 0;
         vw        = 0;
     else
-       
-        if ~liftoff_applied
-            theta = deg2rad(2.5);
-            q_true = [cos(theta/2); 0; sin(theta/2); 0];
-            liftoff_applied = true;
-        end
-
-        
         t_burn_k = min(ctrl.t_start + (tk - t_pad), ctrl.t_end);
         p = ctrl.getPlantAt(t_burn_k);
 
-      
         V_eff = max(p.v, 2.0);
         tau_d = L_v / V_eff;
         K_d   = sigma_v * sqrt(tau_d / pi);
@@ -99,11 +91,10 @@ for k = 2:N
         x_d2  = x_d2 + dx_d2 * dt;
         vw    = v_wind_mean + K_d * (x_d1 + sqrt(3) * tau_d * x_d2);
 
-        v_air = hypot(p.v, vw);
-        q_dyn = 0.5 * ctrl.rho * v_air^2;
+        v_air     = hypot(p.v, vw);
+        q_dyn     = 0.5 * ctrl.rho * v_air^2;
         alpha_eff = theta + (p.v > 1.0) * atan2(vw, p.v);
 
-       
         err = u_cmd_prev - delta;
         if abs(err) < ctrl.deadband
             delta_dot = 0;
@@ -113,30 +104,27 @@ for k = 2:N
         delta_dot = max(-ctrl.max_slew, min(ctrl.max_slew, delta_dot));
         delta     = max(-ctrl.max_def, min(ctrl.max_def, delta + delta_dot * dt));
 
-       
         tau_TVC    = p.T * p.l_TVC * sin(delta);
         tau_aero   = -q_dyn * ctrl.S_ref * ctrl.C_Na * p.SM * sin(alpha_eff);
-        tau_damp   = -q_dyn * ctrl.S_ref * ctrl.D * ctrl.C_mq * (ctrl.D / (2 * max(v_air, 1))) * theta_dot;
+        tau_damp   = -q_dyn * ctrl.S_ref * ctrl.D * p.C_dm * theta_dot;
+        disp(tau_damp)
         theta_ddot = (tau_TVC + tau_aero + tau_damp) / p.I;
 
         theta_dot = theta_dot + theta_ddot * dt;
         theta     = theta + theta_dot * dt;
 
-        
-        a_up      = p.T / max(p.m, 0.1);
-        if ~isfield(p, 'm'), a_up = 50; end
-        a_net_ned = [a_up * sin(theta); 0; -a_up * cos(theta)];
-        w_true_b  = [0; theta_dot; 0];
+        a_thrust_b = [0; 0; -p.T / p.m];
+        a_drag_b   = [0; 0;  (q_dyn * ctrl.S_ref * C_D) / p.m];
+        a_true_b   = a_thrust_b + a_drag_b;
+
+        a_net_ned  = R_tb * a_true_b + g_ned;
+        w_true_b   = [0; theta_dot; 0];
     end
 
-    
-    R_tb   = ESKF_Obj.quat2rotm_ned(q_true);
-    a_true_b = R_tb' * (a_net_ned - g_ned);
     v_true = v_true + a_net_ned * dt;
     p_true = p_true + v_true * dt + 0.5 * a_net_ned * dt^2;
     q_true = ESKF_Obj.quat_norm(ESKF_Obj.quat_mul(q_true, [1; 0.5 * w_true_b * dt]));
 
-  
     a_m = a_true_b + ba_true + sigma_a_sim * randn(3, 1);
     w_m = w_true_b + bg_true + sigma_g_sim * randn(3, 1);
 
@@ -162,6 +150,7 @@ for k = 2:N
     end
     u_cmd_prev = u_cmd;
 
+    % LOGGING
     sig3 = eskf.getAtt3SigmaDeg();
     theta_true_log(k) = rad2deg(theta);
     theta_est_log(k)  = rad2deg(pitch_est);
@@ -175,11 +164,11 @@ for k = 2:N
     speed_est_log(k)  = v_est;
 end
 
-%Plot and Logs
-figure('Name', 'Closed-Loop ESKF -> LQR + Dryden Wind', 'Position', [80, 50, 1100, 860]);
+%Plots
+figure('Name', 'Closed-Loop ESKF -> LQR + Dryden Wind (H123W-8)', 'Position', [80, 50, 1100, 860]);
 
 subplot(4, 1, 1);
-plot(t, theta_true_log, 'k', 'LineWidth', 1.5, 'DisplayName', 'True \theta', 'Color', 'White'); hold on; grid on;
+plot(t, theta_true_log, 'w', 'LineWidth', 1.5, 'DisplayName', 'True \theta'); hold on; grid on;
 plot(t, theta_est_log, 'b--', 'LineWidth', 1.2, 'DisplayName', 'ESKF \theta');
 xline(t_pad, 'r:', 'Liftoff');
 xlim([t_pad - 0.2, t_end]);

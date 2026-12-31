@@ -1,11 +1,7 @@
 classdef LQR_Obj
-    % TVC_LQR  Gain-scheduled augmented LQR model & flight parameters
-    % Usage:
-    %   ctrl = TVC_LQR();                         % uses defaults
-    %   ctrl = TVC_LQR('NonLinear_sim_val.csv', 0.04);  % custom CSV & tau
-
+    
     properties
-        % --- CSV / Trajectory Data (Burn Phase) ---
+        %CSV / Trajectory Data
         filename  char
         t_csv     double
         v_csv     double
@@ -14,24 +10,25 @@ classdef LQR_Obj
         CP_b      double
         CG_b      double
         T_b       double
+        C_N_b     double
+        C_dm_b    double
         t_start   double
         t_end     double
 
-        % --- Mechanical & Aero Specs ---
-        D         double = 0.102        
-        S_ref     double                
-        rho       double = 1.225        
-        x_gimbal  double = 0.930        
-        C_Na      double = 8.93         
-        C_mq      double = 0.011        
+        %Mechanical & Aero Specs
+        D         double = 0.102
+        S_ref     double 
+        rho       double = 1.225
+        x_gimbal  double = 0.930 
+        C_Na      double = 8.93
 
-        % --- Actuator Specs (X06 @ 6.0 V) ---
-        tau       double = 0.055        
-        max_def   double = deg2rad(5)   
-        max_slew  double = deg2rad(300) 
+        %Actuator Specs
+        tau       double = 0.055
+        max_def   double = deg2rad(5)
+        max_slew  double = deg2rad(300)
         deadband  double = deg2rad(0.12)
 
-        % --- Bryson's Rule Weights ---
+        %Bryson's Rule Weights
         theta_max     double = deg2rad(2)
         theta_dot_max double = deg2rad(30)
         delta_max     double = deg2rad(5)
@@ -39,15 +36,16 @@ classdef LQR_Obj
         Q             double
         R             double
 
-        % --- Gain Schedule ---
+        %Gain Schedule
         v_bp      double = [0, 25, 50, 72.8]
         K_table   double
 
-        % --- Nominal (Peak-Thrust) Snapshot ---
+        % Nominal Snapshot
         I_nom     double
         SM_nom    double
         l_nom     double
         T_nom     double
+        C_dm_nom  double
     end
 
     methods
@@ -63,40 +61,42 @@ classdef LQR_Obj
 
             obj.S_ref = pi * (obj.D / 2)^2;
 
-            % Load & parse OpenRocket CSV
-            raw     = readmatrix(obj.filename, 'CommentStyle', '#');
-            t_all   = raw(:, 1);
-            v_all   = raw(:, 2);
-            mass_kg = raw(:, 4) / 1000;
-            I_yy    = raw(:, 5);
-            x_CP_m  = raw(:, 7) / 100;
-            x_CG_m  = raw(:, 8) / 100;
-            T_N     = raw(:, 9);
+            raw      = readmatrix(obj.filename, 'CommentStyle', '#');
+            raw      = raw(~all(isnan(raw), 2), :);
 
-            burn_idx  = find(T_N > 0);
-            obj.t_csv = t_all(burn_idx);
-            obj.v_csv = v_all(burn_idx);
-            obj.m_b   = mass_kg(burn_idx);
-            obj.I_b   = I_yy(burn_idx);
-            obj.CP_b  = x_CP_m(burn_idx);
-            obj.CG_b  = x_CG_m(burn_idx);
-            obj.T_b   = T_N(burn_idx);
+            t_all    = raw(:, 1);
+            v_all    = raw(:, 2);
+            mass_kg  = raw(:, 4) / 1000;
+            I_yy     = raw(:, 5);
+            x_CP_m   = fillmissing(raw(:, 7) / 100, 'next');
+            x_CG_m   = raw(:, 8) / 100;
+            T_N      = raw(:, 9);
+            C_N_all  = fillmissing(raw(:, 10), 'constant', 0);
+            C_dm_all = fillmissing(raw(:, 11), 'constant', 0);
 
-            % Fill initial NaN values in CP
-            first_valid_CP = find(~isnan(obj.CP_b), 1, 'first');
-            obj.CP_b(1:first_valid_CP-1) = obj.CP_b(first_valid_CP);
+            
+            burn_idx   = find(T_N > 0);
+            obj.t_csv  = t_all(burn_idx);
+            obj.v_csv  = v_all(burn_idx);
+            obj.m_b    = mass_kg(burn_idx);
+            obj.I_b    = I_yy(burn_idx);
+            obj.CP_b   = x_CP_m(burn_idx);
+            obj.CG_b   = x_CG_m(burn_idx);
+            obj.T_b    = T_N(burn_idx);
+            obj.C_N_b  = C_N_all(burn_idx);
+            obj.C_dm_b = C_dm_all(burn_idx);
 
             obj.t_start = obj.t_csv(1);
             obj.t_end   = obj.t_csv(end);
 
-            % Peak-thrust nominal parameters
+            
             [~, peak_idx] = max(obj.T_b);
-            obj.I_nom  = obj.I_b(peak_idx);
-            obj.SM_nom = obj.CP_b(peak_idx) - obj.CG_b(peak_idx);
-            obj.l_nom  = obj.x_gimbal - obj.CG_b(peak_idx);
-            obj.T_nom  = obj.T_b(peak_idx);
+            obj.I_nom     = obj.I_b(peak_idx);
+            obj.SM_nom    = obj.CP_b(peak_idx) - obj.CG_b(peak_idx);
+            obj.l_nom     = obj.x_gimbal - obj.CG_b(peak_idx);
+            obj.T_nom     = obj.T_b(peak_idx);
+            obj.C_dm_nom  = obj.C_dm_b(peak_idx);
 
-            % Compute Bryson Q/R and LQR gain table
             obj = obj.computeGainTable();
         end
 
@@ -114,7 +114,8 @@ classdef LQR_Obj
                 q = 0.5 * obj.rho * v^2;
 
                 M_alpha = -(q * obj.S_ref * obj.C_Na * obj.SM_nom) / obj.I_nom;
-                M_q     = -(q * obj.S_ref * obj.D * obj.C_mq * (obj.D / (2 * max(v, 1)))) / obj.I_nom;
+                M_q     = -(q * obj.S_ref * obj.D * obj.C_dm_nom) / obj.I_nom;
+                %disp(M_q);
                 M_delta =  (obj.T_nom * obj.l_nom) / obj.I_nom;
 
                 A = [0, 1, 0; M_alpha, M_q, M_delta; 0, 0, -1/obj.tau];
@@ -124,13 +125,16 @@ classdef LQR_Obj
         end
 
         function p = getPlantAt(obj, t)
-            % Interpolate vehicle properties at time t
-            p.v     = interp1(obj.t_csv, obj.v_csv, t, 'linear', 'extrap');
-            p.T     = interp1(obj.t_csv, obj.T_b,   t, 'linear', 'extrap');
-            p.m     = interp1(obj.t_csv, obj.m_b,   t, 'linear', 'extrap');
-            p.I     = interp1(obj.t_csv, obj.I_b,   t, 'linear', 'extrap');
-            p.CG    = interp1(obj.t_csv, obj.CG_b,  t, 'linear', 'extrap');
-            p.CP    = interp1(obj.t_csv, obj.CP_b,  t, 'linear', 'extrap');
+            t_c = max(obj.t_start, min(obj.t_end, t));
+
+            p.v     = interp1(obj.t_csv, obj.v_csv,  t_c, 'linear');
+            p.T     = interp1(obj.t_csv, obj.T_b,    t_c, 'linear');
+            p.m     = interp1(obj.t_csv, obj.m_b,    t_c, 'linear');
+            p.I     = interp1(obj.t_csv, obj.I_b,    t_c, 'linear');
+            p.CG    = interp1(obj.t_csv, obj.CG_b,   t_c, 'linear');
+            p.CP    = interp1(obj.t_csv, obj.CP_b,   t_c, 'linear');
+            p.C_N   = interp1(obj.t_csv, obj.C_N_b,  t_c, 'linear');
+            p.C_dm  = interp1(obj.t_csv, obj.C_dm_b, t_c, 'linear');
             p.SM    = p.CP - p.CG;
             p.l_TVC = obj.x_gimbal - p.CG;
         end
