@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tvr1")(type "KiCad")(uri "${KIPRJMOD}/../lib/tvr1.pretty")(options "")(descr "tvr-1 shared footprints"))
+)
