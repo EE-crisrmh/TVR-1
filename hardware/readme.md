@@ -4,7 +4,7 @@ electrical boards for tvr-1, made in kicad 9. one folder per board.
 
 | folder | what it is |
 | --- | --- |
-| `buck-converter/` | demo board, copy how it is set up |
+| `ldo_regulator/` | demo board, copy how it is set up |
 | `flight-computer/`, `power/`, `ground-station-radio/` | placeholders for the real boards |
 | `lib/` | shared symbols (`tvr1.kicad_sym`) and footprints (`tvr1.pretty`) |
 | `KiCAD/` | older flight controller + usb dongle v1.0 schematic |
@@ -26,7 +26,7 @@ open the pull request, go to checks > hardware > summary, and download the board
 ## adding a board
 
 1. make a kicad project where the folder and file names match: `my-board/my-board.kicad_pro`. the automatic build finds it by that name once it has a pcb file.
-2. copy `sym-lib-table` and `fp-lib-table` from `buck-converter/` into the folder so the shared `tvr1` library loads.
+2. copy `sym-lib-table` and `fp-lib-table` from `ldo_regulator/` into the folder so the shared `tvr1` library loads.
 3. add a short `readme.md`: what it does, input voltage, and limits.
 
 put any custom part in `lib/`, not inside one board. check its pins and pads against the datasheet, and have a second person check too.

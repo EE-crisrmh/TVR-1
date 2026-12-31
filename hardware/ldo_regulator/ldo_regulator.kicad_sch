@@ -1429,7 +1429,7 @@
 			(uuid "c579d392-7ab9-4066-8208-9d64368bc2d3")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "R1")
 					(unit 1)
@@ -1499,7 +1499,7 @@
 			(uuid "8ab76fed-3295-4394-a1ac-58eb7a98b13b")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "J1")
 					(unit 1)
@@ -1577,7 +1577,7 @@
 			(uuid "4594082d-ab79-4cf7-82e0-568c3ddd307a")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "U1")
 					(unit 1)
@@ -1647,7 +1647,7 @@
 			(uuid "4c1fed78-b9cb-413e-a8b8-8a1809bb1ea0")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "C2")
 					(unit 1)
@@ -1713,7 +1713,7 @@
 			(uuid "4bfccb68-f5a2-4630-8858-c7477ecbffa1")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "#PWR01")
 					(unit 1)
@@ -1783,7 +1783,7 @@
 			(uuid "b68043de-8dd3-4f19-9572-86ccbc26bc11")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "C3")
 					(unit 1)
@@ -1862,7 +1862,7 @@
 			(uuid "e437c4a8-2221-48e0-88df-65c70ec059c7")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "D2")
 					(unit 1)
@@ -1932,7 +1932,7 @@
 			(uuid "910fe9ff-f687-416f-a8c6-a7709a616b5a")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "C1")
 					(unit 1)
@@ -2001,7 +2001,7 @@
 			(uuid "7b667f73-2c7c-4d28-81ed-81d294a35288")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "J2")
 					(unit 1)
@@ -2080,7 +2080,7 @@
 			(uuid "4b4e9335-53b0-4568-8d0d-6726888dc20f")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "D1")
 					(unit 1)
@@ -2150,7 +2150,7 @@
 			(uuid "79c5a289-84dc-4a01-b497-334d0b1ab803")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "R2")
 					(unit 1)
@@ -2206,7 +2206,7 @@
 			(uuid "fa83a838-5d9c-46bd-a2d2-8eb8dcd923e0")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "#FLG01")
 					(unit 1)
@@ -2262,7 +2262,7 @@
 			(uuid "fba30577-fdbe-40a0-8efd-a4c616640a98")
 		)
 		(instances
-			(project "buck-converter"
+			(project "ldo_regulator"
 				(path "/0aad0978-7229-4f8d-8d56-500555f17414"
 					(reference "#FLG02")
 					(unit 1)

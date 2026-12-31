@@ -140,7 +140,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/3819f152-464e-4b16-aa4f-9e7fa0ef6a98")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -340,7 +340,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/b4a2a364-f12f-481b-a111-f35c90b979fa")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -594,7 +594,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/4f91b575-0468-4818-8b86-0221c2476427")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -794,7 +794,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/a4804e3d-5f4c-48dd-9b24-54f99990343b")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -994,7 +994,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/225601de-ba71-46ba-ae8e-d0ed2ace76d6")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -1208,7 +1208,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/67438ad3-80ed-4e4c-a16d-3ef34a5ea476")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 1 -0.96)
@@ -1444,7 +1444,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/c5b5f8e1-83a5-4337-8112-ecec5e563485")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 1 -0.96)
@@ -1666,7 +1666,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/2a4759a6-0ee1-4037-93f5-19c61b778cd1")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -1920,7 +1920,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/ce32967c-ff73-497a-83c0-67da2826f21e")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -2120,7 +2120,7 @@
 		(property ki_fp_filters "SOT?23*")
 		(path "/31320610-178c-4701-b8cd-dccc5d0d9d87")
 		(sheetname "/")
-		(sheetfile "buck-converter.kicad_sch")
+		(sheetfile "ldo_regulator.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
