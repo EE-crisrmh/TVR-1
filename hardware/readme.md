@@ -7,7 +7,7 @@ electrical boards for tvr-1, made in kicad 9. one folder per board.
 | `ldo_regulator/` | demo board, copy how it is set up |
 | `flight-computer/`, `power/`, `ground-station-radio/` | placeholders for the real boards |
 | `lib/` | shared symbols (`tvr1.kicad_sym`) and footprints (`tvr1.pretty`) |
-| `KiCAD/` | older flight controller + usb dongle v1.0 schematic |
+| `KiCAD/` | older files |
 | `kibot.yaml` | what the automatic build makes |
 
 ## workflow
