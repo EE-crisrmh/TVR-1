@@ -6,10 +6,10 @@ this is a scope list, not finished sims. pick one, build it yourself, and open a
 
 ## how to use this folder
 
-- one subfolder per sim, named like `01_servo_buck_load_step/`. put the `.asc`, any vendor model files, and a `notes.md` (assumptions, result, pass or fail) in it.
+- one subfolder per sim, named something such as `01_servo_buck_load_step/`. put the `.asc`, any vendor model files, and a `notes.md` (assumptions, result, pass or fail) in it.
 - use the regulator vendor's own spice model (ti and adi publish ltspice or pspice models). check with power which buck is actually on the board before building anything from scratch.
 - numbers below are design values, not measurements. servo currents are estimated (no published spec for the 1109mg). change them here if power updates the budget.
-- if a sim changes a part value on the board (caps, fuse, fet), tell power so `hardware/power/` gets updated too.
+- if a sim changes a part value on the board (caps, fuse, fet), tell power systems team so `hardware/power/` gets updated too.
 
 ## shared inputs
 
