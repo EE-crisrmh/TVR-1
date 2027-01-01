@@ -94,4 +94,13 @@ This is a model rocket project. Build, test and launch only under the rules of t
 
 ## license
 
-See [LICENSE](LICENSE).
+tvr-1 uses a different license for each kind of work. the license in a folder covers everything inside it, and a license file in a subfolder wins over the one above it.
+
+| what | where | license |
+| --- | --- | --- |
+| software, firmware, simulations and everything not listed below | root [LICENSE](LICENSE) (`software/`, `simulation/`, `.github/`) | [mit](LICENSE) |
+| hardware: kicad projects, bom, gerbers, assembly files | [hardware/LICENSE](hardware/LICENSE) | [cern-ohl-p v2](https://ohwr.org/cern_ohl_p_v2.txt) (permissive) |
+| mechanical: cad, drawings, calculations | [mechanical/LICENSE](mechanical/LICENSE) | [cern-ohl-p v2](https://ohwr.org/cern_ohl_p_v2.txt) (permissive) |
+| documents, reports and images: `winter27/` and the written docs | [winter27/LICENSE](winter27/LICENSE) | [cc by 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+in short, you can use, modify and build on any of it, including for your own projects, as long as you keep the license and credit tvr-1. this is a student project with no warranty, and nothing here is certified flight hardware. rocketry is dangerous, so use anything from this repo at your own risk and follow the rules of your launch site.
