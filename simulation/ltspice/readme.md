@@ -15,15 +15,16 @@ this is a scope list, not finished sims. pick one, build it yourself, and open a
 
 | item | value | source |
 | --- | --- | --- |
-| servo rail | 6 v buck, 3 a | power budget |
-| bulk cap | 1000 uf, 16 v | power advice |
+| servo rail | 6 v buck, 3 a | power budget sheet |
+| bulk cap | 1000 uf, 16 v | flight computer channel |
 | servo (placeholder) | 1109mg, 0.3 a running, about 1.0 a stall each (estimated) | servo reference |
-| servo count | 2 (tvc pitch + yaw) | gimbal |
-| 3.3 v rail | from its own buck, fed in parallel with the 6 v buck from the protected battery line | power |
-| pyro | e-match, about 1-2 a for tens of ms | recovery |
-| battery | lipo, cell count and internal resistance tbd | power |
+| servo count | 2 (tvc pitch + yaw) | gimbal draft |
+| 3.3 v rail | from its own buck, fed in parallel with the 6 v buck from the protected battery line | power channel |
+| pyro | e-match, about 1-2 a for tens of ms | recovery channel |
+| battery | lipo, cell count and internal resistance tbd | power channel |
 
-## sims, in priority order
+## sims, in priority order 
+(1 and 2 first, they share a model (battery, buck, servo load) so build one and reuse it) 
 
 | # | sim | question it answers | pass idea | owner |
 | --- | --- | --- | --- | --- |
@@ -32,13 +33,5 @@ this is a scope list, not finished sims. pick one, build it yourself, and open a
 | 3 | pyro channel | mosfet gate drive, current into the e-match for tens of ms, battery sag while firing. also: is the continuity-sense current far below the e-match no-fire current? | enough current to fire reliably; continuity current well under no-fire (get the e-match datasheet); battery sag does not brown out the mcu | tbd |
 | 4 | battery input protection | reverse polarity protection (ideal diode or p-fet) and inrush at connect, with the fuse | no damage with reversed battery; inrush under fuse and connector limits; low drop at full load | tbd |
 | 5 | battery voltage divider and adc filter | rc time constant, loading, adc source impedance vs the stm32 adc spec | reading settles in the needed time; divider draw is small; full scale stays under the adc max | tbd |
-| 6 (optional) | servo pwm line ringing | ringing or overshoot on the pwm wire to the servo | clean edges at the servo pin, no false triggers | tbd |
-| 7 (optional) | radio supply decoupling | does a rylr998 tx burst dip its supply or the shared rail? | rail dip small enough not to upset the mcu or imu | tbd |
-
-## order of work
-
-1 and 2 first, they share a model (battery, buck, servo load) so build one and reuse it. 3 next, since it affects recovery safety. the rest can wait.
-
-## not worth simulating here
-
-stm32, imu, and radio logic. use the bench and hil tests for those.
+| 6 | servo pwm line ringing | ringing or overshoot on the pwm wire to the servo | clean edges at the servo pin, no false triggers | tbd |
+| 7 | radio supply decoupling | does a rylr998 tx burst dip its supply or the shared rail? | rail dip small enough not to upset the mcu or imu | tbd |
