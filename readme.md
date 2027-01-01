@@ -1,14 +1,12 @@
 # tvr-1
-<p align="center">
- <![motor](https://img.shields.io/badge/motor-aerotech%20h123w%20(proposed)-blue)
+![motor](https://img.shields.io/badge/motor-aerotech%20h123w%20(proposed)-blue)
 ![mcu](https://img.shields.io/badge/mcu-stm32f405-3949ab)
 ![gimbal](https://img.shields.io/badge/gimbal-5%20deg%20tvc-2e7d32)
 ![airframe](https://img.shields.io/badge/airframe-4%20in%20fiberglass-555)
 ![launch](https://img.shields.io/badge/launch-summer%202027-e07b39)
 ![status](https://img.shields.io/badge/status-in%20design-e07b39)
 ![open source](https://img.shields.io/badge/open%20source-yes-brightgreen)
-[target launch](https://img.shields.io/badge/target%20launch-aug%2028%202027-orange) />
-</p>
+[target launch](https://img.shields.io/badge/target%20launch-aug%2028%202027-orange)
 
 tvr-1 is a student-built, thrust-vector-controlled (tvc) model rocket with its own custom flight computer. This page explains what it is, how it started, where it is going and how the pieces fit. Who is responsible for what is in [ownership.md](ownership.md).
 <img width="1327" height="379" alt="Screenshot 2026-12-26 at 4 05 20 AM" src="https://github.com/user-attachments/assets/24bbcab2-f593-4fdb-8559-0540590daded" />
