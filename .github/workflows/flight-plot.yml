@@ -1,0 +1,38 @@
+name: flight plot
+
+# redraws simulation/openrocket/flight_profile.png whenever the openrocket
+# exports or the plot script change, and commits the new image to main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "simulation/openrocket/Motor_Compare_*.csv"
+      - "scripts/plot_flight_profile.py"
+      - ".github/workflows/flight-plot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib
+      - run: python scripts/plot_flight_profile.py
+      - name: commit the new plot if it changed
+        run: |
+          if git diff --quiet -- simulation/openrocket/flight_profile.png; then
+            echo "plot unchanged"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add simulation/openrocket/flight_profile.png
+            git commit -m "update flight profile plot"
+            git push
+          fi

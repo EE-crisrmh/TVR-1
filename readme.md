@@ -93,6 +93,12 @@ See [contributing.md](contributing.md). New to the team? Say hi in the team Disc
 
 This is a model rocket project. Build, test and launch only under the rules of the launch site and with a designated safety owner present.
 
+## latest simulated flight
+
+openrocket v1.2 altitude and vertical velocity for both candidate motors. masses are placeholders, so treat the numbers as rough. this image is redrawn automatically from `simulation/openrocket/Motor_Compare_*.csv` by `scripts/plot_flight_profile.py` whenever those files change on `main`.
+
+![simulated flight profile](simulation/openrocket/flight_profile.png)
+
 ## license
 
 tvr-1 uses a different license for each kind of work. the license in a folder covers everything inside it, and a license file in a subfolder wins over the one above it.
