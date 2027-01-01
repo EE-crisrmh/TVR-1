@@ -1,6 +1,6 @@
 # tvr-1 mechanical lead handoff (winter 2027)
 
-Seat: Lead Mechanical Engineer.
+Seat: Lead Mechanical and Recovery Engineer.
 
 How to read the labels:
 - [DOC] = stated in a project doc (ownership.md, handoff docs, wiki, Discord), not re-checked.
@@ -14,7 +14,7 @@ This is your area, start to finish. This doc tells you what exists, what is stil
 
 ## 1. What you own
 
-The physical vehicle. Four pieces, from ownership.md [DOC].
+The physical vehicle and its recovery system. Five pieces.
 
 **A. Airframe.** The 4 in fiberglass tube, nose cone, fins, centering rings, couplers, the rail buttons, and the joints and fasteners that hold it together. Fins are lower priority than the rest, because the vehicle can be stable with simple fins while the gimbal is built first.
 
@@ -22,11 +22,13 @@ The physical vehicle. Four pieces, from ownership.md [DOC].
 
 **C. Internals.** The avionics bay (flight computer, battery, radio, antenna space), the gas bulkhead, the ejection gas boot between the motor mount and the bulkhead, and the recovery attachment points (u-bolt, shock cord mount).
 
-**D. CAD and the mass budget.** The Onshape vehicle model, and the one mass and CG table that everyone else's sims use. Every other team designs against your numbers, so keeping them current is a big part of this seat.
+**D. Recovery.** The chute, shock cord and attachments, the ejection charge sizing, and the ground test of ejection before flight. Motor ejection is the primary deployment and the flight computer pyro channel is a backup [DOC]. The charge is black powder, so this follows NAR safety code with a supervised procedure. Cris is the safety check on it.
 
-Who you will work with most: electrical (servo choice, board sizes, wiring), the recovery lead (bulkhead, chute, ejection charge), simulation and controls (mass, CG, inertia, pivot arm, gimbal limits), comms (antenna position), the software lead (anything that changes what the firmware must do) and Cris (safety, systems constraints, launch site rules).
+**E. CAD and the mass budget.** The Onshape vehicle model, and the one mass and CG table that everyone else's sims use. Every other team designs against your numbers, so keeping them current is a big part of this seat.
 
-One scope question to settle early [OPEN]: who owns the ejection charge and its ground test. The boot and bulkhead are yours, and the charge and the chute are recovery's. Agree a split with the recovery lead and Cris by the end of January.
+Who you will work with most: electrical (servo choice, board sizes, wiring), simulation and controls (mass, CG, inertia, pivot arm, gimbal limits), comms (antenna position), the software lead (anything that changes what the firmware must do) and Cris (safety, systems constraints, launch site rules).
+
+One scope note: recovery and mechanical are one seat, so the boot, bulkhead, charge, chute and ground test all sit with you and fit together. That is a lot for one lead, which is why the four sub-teams in section 3 matter: pick a point person for each early.
 
 ---
 
@@ -54,7 +56,13 @@ You decide how big the team is and how to split the work. Cris is happy with any
 - Team members are Mechanical Engineers. Cris will share the current list. The Members database in Notion is where roles are tracked.
 - Some people are already working on mechanical pieces over break (servo mounts and gimbal, avionics bay, gas boot and bulkhead). They are a ready-made starting team. Cris will share who.
 - Any member of the project can work on any subsystem. You are accountable for the schedule and the result.
-- [GUESS] Natural pieces of work, if you want a starting point: (1) gimbal, servo mounts and linkage, (2) avionics bay and internal layout, (3) gas bulkhead, boot and recovery attachment, (4) airframe, fins and the CAD and mass budget. Combine or split these however suits the people you have.
+- The mechanical team is led by one lead (you) and has four sub-teams in Notion and Discord, each with its own engineers. You lead all of them:
+  - Gimbal team: TVC Mechanism Engineers (the 5 degree gimbal, servo mounts and linkage).
+  - Structures team: Airframe and Structures Engineers (fiberglass body, fins, bulkhead, avionics bay layout).
+  - Propulsion team: Propulsion Integration Engineers (motor mount and the motor, G61W today, possibly an H).
+  - Recovery systems team: Recovery Systems Engineers (parachute, descent and drift analysis).
+- Some people sit on more than one team (for example gimbal and structures, or gimbal and recovery). That is fine and helps the interfaces between them. Cris will share the current list.
+- [GUESS] You may not need a separate sub-lead for each. One option is to give each sub-team a point person for the weekly sync, so you hear from four people and not every member. The structure is your call.
 - Each new member should get a clear first task in their first week.
 
 Decision rights [DOC]: technical choices in your subsystem are yours. Anything that changes arming, the servo power path or flight-critical logic goes to Cris in writing first. A change that adds mass or moves the CG should be worked out with simulation and Cris, and a change to the electronics bay layout with electrical and comms.
@@ -65,7 +73,7 @@ Decision rights [DOC]: technical choices in your subsystem are yours. Anything t
 
 [DOC] unless marked.
 - Vehicle: 4 in fiberglass, about 101 cm, 38 mm motor mount. The tube dimensions (ID 99.06 mm, OD 102.1 mm, G12) are [ASSUMED], not measured. No tube has been bought.
-- Motor: G61W-6 is the motor in the current sims. The team is leaning toward an H motor (H123W is the candidate) but it is not settled. Recovery prefers a G first, built to handle an H. The H123W is 152 mm long and 275 g loaded, against 106.7 mm and 194 g for the G61W, so the motor mount and the gimbal change. Design for the longer case, then confirm [OPEN].
+- Motor: G61W-6 is the motor in the current sims. The team is leaning toward an H motor (H123W is the candidate) but it is not settled. An L2-certified recovery advisor prefers a G first, built to handle an H. The H123W is 152 mm long and 275 g loaded, against 106.7 mm and 194 g for the G61W, so the motor mount and the gimbal change. Design for the longer case, then confirm [OPEN].
 - CAD: a first-draft full-vehicle model exists in Onshape, with a 2-axis gimbal assembly (yaw and pitch mates limited to 5 degrees). It was built from guessed dimensions, marked [guess] or [assumed] in the names. It has no interference check, no solid nose cone, and the pushrods are not kinematically linked to the servos. Treat it as a starting sketch to rebuild and check.
 - Gimbal: 38.1 mm motor in a 38.7 mm bore (0.3 mm clearance per side), pushrod lever arm 67 mm, about 122 g printed PETG without servos and hardware. The pivot is 75 mm above the aft end and 935 mm from the nose tip in the CAD.
 - Servo: not chosen [OPEN]. The JX PDI-1109MG (about 10 g) is a placeholder, and the servo will be re-picked for the H motor. The servo pick drives the mount shape, so it is one of your first decisions, together with electrical.
@@ -96,7 +104,7 @@ These are starting points to check, not decisions.
 
 - Failed controller: the vehicle must be safe if TVC does nothing or does the wrong thing [DOC]. For mechanical that means: the gimbal rests centered and the stops hold it within 5 degrees, so even a servo driven hard to one side cannot turn the thrust far. Show the worst case in the design review.
 - Loads. Thrust goes through the motor mount, the gimbal pins and the pushrods into the tube. Check pin shear and bearing, pushrod buckling, the ring bond to the tube, and the boot and bulkhead under ejection pressure. Ejection puts a pressure load on the bulkhead and a shock load on the recovery attachment.
-- Recovery loads. Use the real mass. The shortlisted 24 in chute is rated for about 1 kg and the vehicle is likely heavier, so the chute size is open. The recovery lead and the recovery attachments depend on your mass.
+- Recovery loads. Use the real mass. The shortlisted 24 in chute is rated for about 1 kg and the vehicle is likely heavier, so the chute size is open. The chute, the shock cord and the attachments all depend on your mass. Landing energy is 0.5 x m x v^2, so check descent rate, landing energy, drift and the deployment time against the motor delay each time the mass changes.
 - Airtight gas path. Ejection gas has to go forward and not into the avionics bay. The boot and bulkhead seal is the key feature. Test it with air first.
 - Electronics bay. The flight computer board is about 50 x 80 mm and may grow if electrical makes its own buck boards. The antenna needs about 20 x 20 x 5 mm away from carbon, metal, LiPo and servo wires. Leave access for the arming switch and the charging port.
 - LiPo safety. The battery needs a mount that keeps it from moving under launch and landing loads and does not let it get crushed. Charge in a bag, supervised.
@@ -115,7 +123,7 @@ Dates are a plan, not a promise. Change them and tell Cris.
 - Meet your team, split the work, post a short plan.
 - Deliverable 1: a mass and CG table with every part tagged as measured, calculated or guessed.
 - Pick the servo with electrical and confirm the motor case length.
-- Settle who owns the ejection charge and the ground test with the recovery lead.
+- Start the recovery plan: chute size for the real mass, ejection charge sizing, and a ground test plan for Cris to review.
 
 **Weeks 3 to 5:**
 - Rebuild or clean up the CAD: tube, nose, fins, rings, gimbal, bay and bulkhead, with an interference check.
@@ -127,6 +135,7 @@ Dates are a plan, not a promise. Change them and tell Cris.
 - Print a first gimbal and test it on the bench with the chosen servos, with and without a load.
 - Bulkhead and boot air leak test.
 - Weigh real parts and update the mass table.
+- Recovery: choose the chute and shock cord for the real mass, size the ejection charge, and write the ground test plan for Cris to review.
 
 **Weeks 9 to 10:**
 - Design review input: mass budget, CG and stability margin, loads calculations, gimbal test results and what mechanical needs from other teams.
@@ -149,10 +158,11 @@ Numbers marked * are starting proposals and need real data before they are final
 | M3 | Gimbal bench test with the real servos and firmware | Tracks commands within 0.5 degrees* and no visible slop beyond the tolerance, with a dummy motor mass |
 | M4 | Gimbal step response | Meets the rate the sims assume (for example 300 deg/s*) or the sim is changed to match |
 | M5 | Gas boot and bulkhead air leak test | Holds the design pressure* with a leak rate that keeps avionics bay pressure near ambient |
-| M6 | Recovery attachment pull test | Holds at least 10 times* the estimated ejection and opening load, with margin agreed with the recovery lead |
+| M6 | Recovery attachment pull test | Holds at least 10 times* the estimated ejection and opening load, with margin agreed with Cris |
 | M7 | Avionics bay fit check | Board, battery, radio and antenna fit with wiring and the connectors reachable, and nothing touches the battery |
 | M8 | Motor retention and thermal check | Motor stays put at a load above the thrust*, and printed parts near the aft end stay below the PETG softening temperature* in a hot-case estimate |
 | M9 | Assembly test | Someone else assembles and disassembles the vehicle from written steps in about 30 minutes* |
+| M10 | Ejection ground test plan and dry run (no charge) | Written plan reviewed by Cris before any charge is fired, and shock cord, chute and attachments survive a hand-deployed pack and pull |
 
 ---
 
@@ -162,15 +172,14 @@ What you will want from others:
 - Simulation and controls: the pivot arm they assume, the gimbal rate and angle they need, and the inertia they want, so you can check the design against it.
 - Electrical: servo choice and current, board size and mounting holes, connectors, and the arming switch location.
 - Comms: antenna size and position, and any cutout in the airframe.
-- Recovery: chute size and mass, the ejection charge size, and the attachment loads.
 - Software: anything in the firmware that depends on the physical layout, such as the axis directions of the IMU and the gimbal.
 - Cris: safety rules, launch site limits, the motor decision and the certified flyer.
 
 What they will want from you:
-- A current mass, CG and inertia table, for simulation and recovery.
+- A current mass, CG and inertia table, for simulation.
 - The gimbal geometry (pivot position, lever arm, stops, slop), for the controls team.
 - The bay layout and mounting holes, for electrical and comms.
-- Loads and attachment points, for recovery.
+- Loads and attachment points, for your own recovery work and for the design review.
 - The CAD model with a version date, for everyone.
 - Parts list and costs, for the BAM team.
 
@@ -180,6 +189,6 @@ What they will want from you:
 
 1. Build the mass and CG table (every part tagged measured, calculated or guessed) and hand it to simulation. Bring it to the first lead sync.
 2. Pick the servo with electrical and confirm the motor case length, then lock the gimbal geometry.
-3. Settle the split for the ejection charge and ground test with the recovery lead, and post your winter plan in the lead channel.
+3. Write a first recovery plan (chute size for the real mass, charge sizing, ground test) for Cris to review, and post your winter plan in the lead channel.
 
 Checked: the boot force arithmetic and the pivot arm difference, which are my own calculations from the stated numbers. Not checked: the Onshape model itself, any tube or motor dimension against a supplier drawing, the H123W fit in the gimbal, and the current team list.
