@@ -80,9 +80,9 @@ Dates are a plan and may move. Safety comes before schedule.
 | --- | --- |
 | `hardware/` | kicad projects, bill of materials, gerbers, assembly files |
 | `mechanical/` | cad, calculations, drawings |
-| `simulation/` | openrocket models and the matlab pid simulation (see [simulation/readme.md](simulation/readme.md)) |
+| `simulation/` | openrocket models, matlab control sims (pid, lqr, nonlinear), sensor fusion and recovery (see [simulation/readme.md](simulation/readme.md)) |
 | `software/` | flight firmware, ground station software and tests |
-| `docs/` | design documents and reports |
+| `winter27/` | design plan, fall 26 report and lead handoff docs |
 
 ## contributing
 
