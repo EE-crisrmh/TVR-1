@@ -35,7 +35,7 @@ System Block Diagram: https://lucid.app/lucidchart/c5fceda5-199f-47d2-8c12-55605
 
 ## how it started
 
-tvr-1 began in September 2026 as an independent project by Project Lead Cris R. Martinez Hernandez, an electrical engineering student at UW Bothell. He recruited students from electrical, mechanical and software backgrounds with the goal of turning this independent project into a bigger organization, the team is still growing. 
+tvr-1 began in September 2026 as an independent project by Project Lead Cris R. Martinez Hernandez (@EE-crisrmh), an electrical engineering student at UW Bothell. He recruited students from electrical, mechanical and software backgrounds with the goal of turning this independent project into a bigger organization, the team is still growing. 
 
 ## joining Proxima Rocketry
 
