@@ -67,6 +67,7 @@ Dates are a plan and may move. Safety comes before schedule.
 | flight and control simulation | predicts the flight and tunes the PID controller |
 | sensor fusion | combines sensor readings into a reliable estimate of position and tilt |
 | recovery simulation | predicts the descent and where the rocket will land |
+<img width="623" height="534" alt="Screenshot 2027-01-01 at 1 41 19 AM" src="https://github.com/user-attachments/assets/265d8e61-4c5f-4266-88dc-5db6b881ea00" />
 
 ## repository layout
 
