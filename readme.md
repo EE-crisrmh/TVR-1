@@ -1,5 +1,5 @@
 # tvr-1
-![motor](https://img.shields.io/badge/motor-aerotech%20g61w--6-blue)
+![motor](https://img.shields.io/badge/motor-aerotech%20h123w%20(proposed)-blue)
 ![mcu](https://img.shields.io/badge/mcu-stm32f405-3949ab)
 ![gimbal](https://img.shields.io/badge/gimbal-5%20deg%20tvc-2e7d32)
 ![airframe](https://img.shields.io/badge/airframe-4%20in%20fiberglass-555)
@@ -24,25 +24,28 @@ Most model rockets steer with fins. tvr-1 steers by tilting its motor a few degr
 System Block Diagram: https://lucid.app/lucidchart/c5fceda5-199f-47d2-8c12-55605863d16a/edit?invitationId=inv_cd6ddcad-3733-4eb0-9b68-ec15f5e4ab42
 
 - Airframe: 4 in fiberglass tube, about 101 cm long.
-- Motor: G61W-6 solid motor, about 2 seconds of burn.
-- Simulated flight: about 266 m apogee, stable at 1.29 calibers (OpenRocket v1.1).
-- Control: a two-axis PID controller, tested in simulation (MATLAB) before it goes into the firmware.
+- Motor: AeroTech H123W is the proposed motor. The original G61W-6 is too weak for the current loaded mass (about 2.0 kg in OpenRocket v1.2) and its 6 s minimum delay is too long. The motor is not final until the recovery and simulation teams sign off.
+- Simulated flight: OpenRocket v1.2 is built from the CAD geometry with placeholder masses, so treat its numbers as rough. It shows about 0.74 calibers of stability, which is under the 1.0 we want, so mass and geometry are being adjusted. The earlier v1.1 numbers (about 266 m, 1.29 calibers) are superseded.
+- Control: the two-axis PID controller is the baseline. An LQR controller and an error-state kalman filter (ESKF) with a hardware-in-the-loop (HIL) setup have been added beside it in simulation (MATLAB) before anything goes into the firmware.
+- Hardware: the kicad + github workflow landed on Dec 30 (see `hardware/`). Each board has one owner, and changes go through a pull request with ERC/DRC checks and review before fab.
+- Mechanical: a first-draft full-vehicle CAD with a two-axis gimbal is in onshape, and the mechanical team is detailing the gimbal, avionics bay and ejection boot.
+- Launch site: most likely WAC, in summer 2027. This is not confirmed yet.
 - Design phase: simulations, schematics and CAD are in progress.
 
 ## how it started
 
-tvr-1 began in September 2026 as an independent project by Project Lead Cris R. Martinez Hernandez, an electrical engineering student at UW Bothell. He recruited students from electrical, mechanical and software backgrounds with the goal of turning this independent project into a bigger organization, the team currently has ten active members. 
+tvr-1 began in September 2026 as an independent project by Project Lead Cris R. Martinez Hernandez, an electrical engineering student at UW Bothell. He recruited students from electrical, mechanical and software backgrounds with the goal of turning this independent project into a bigger organization, the team is still growing. 
 
 ## joining Proxima Rocketry
 
-In winter quarter 2027 (start of January), tvr-1 joins Proxima Rocketry, the rocketry club at UW Bothell, as its flagship project. The two keep their own leadership: Proxima's officers keep running the club and its beginner-friendly events, and tvr-1 gets a seat on Proxima's executive board plus its own team leads. The new structure will be written into Proxima's updated constitution. If you are joining through Proxima or just want to build a rocket, you are welcome on tvr-1!
+In winter quarter 2027 (start of January), tvr-1 joined Proxima Rocketry, the rocketry club at UW Bothell, as its flagship project. The two keep their own leadership: Proxima's officers keep running the club and its beginner-friendly events, and tvr-1 gets a seat on Proxima's executive board plus its own team leads. The new structure will be written into Proxima's updated constitution. If you are joining through Proxima or just want to build a rocket, you are welcome on tvr-1!
 
 ## timeline
 
 | when | what happens |
 | --- | --- |
-| fall 2026 | finish the 4 in redesign, update the simulations, finish schematics, set up the team |
-| winter 2027 | join Proxima, lock the design, order the first circuit boards, design review |
+| fall 2026 (done) | finish the 4 in redesign, update the simulations, finish schematics, set up the team |
+| winter 2027 | join Proxima, lock the design (motor pick included), order the first circuit boards, critical design review near the end of the quarter |
 | spring 2027 | build and bench-test each part on its own, integration review |
 | summer 2027 | put it all together, test the whole system, flight readiness review, launch in mid-summer |
 | after launch | recover, study the data, write up what we learned, start planning tvr-2 |
@@ -67,7 +70,9 @@ Dates are a plan and may move. Safety comes before schedule.
 | flight and control simulation | predicts the flight and tunes the PID controller |
 | sensor fusion | combines sensor readings into a reliable estimate of position and tilt |
 | recovery simulation | predicts the descent and where the rocket will land |
-<img width="623" height="534" alt="Screenshot 2027-01-01 at 1 41 19 AM" src="https://github.com/user-attachments/assets/265d8e61-4c5f-4266-88dc-5db6b881ea00" />
+<p align="center">
+  <img width="623" height="534" alt="Screenshot 2027-01-01 at 1 41 19 AM" src="https://github.com/user-attachments/assets/265d8e61-4c5f-4266-88dc-5db6b881ea00" />
+</p>
 
 ## repository layout
 
