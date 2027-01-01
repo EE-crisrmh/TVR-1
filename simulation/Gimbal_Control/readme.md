@@ -1,4 +1,4 @@
-# pid
+# gimbal control
 
 tvc control simulations for the g61w burn. one folder per controller, so you can tell at a glance what is what.
 
