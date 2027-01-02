@@ -1,7 +1,7 @@
 # 0002 gimbal travel limited to 5 deg
 
 - status: decided
-- date: 2026-09 (project start)
+- date: set at project start (exact date not recorded)
 - owner: mechanical lead, with the simulations lead
 
 ## decision
@@ -10,11 +10,11 @@ the motor gimbals up to 5 deg in each of two axes. the control sims use a 5 deg 
 
 ## why
 
-five degrees is enough authority to correct small attitude errors in a model rocket and keeps the mechanism and the servo linkage simple. the control sims (pid, lqr, nonlinear) are built and tested with this limit and a 300 deg/s rate limit.
+this is a baseline design parameter from the project basics. the control sims (pid, lqr, nonlinear) are built with this limit and a 300 deg/s rate limit. the reason for picking 5 deg over another value is not written down yet, so the owner should add it.
 
 ## other options considered
 
-- a larger angle: more authority, but more mechanism travel, more servo torque and a harder packaging problem in a 4 in tube. nobody has argued for it.
+none recorded.
 
 ## open questions
 

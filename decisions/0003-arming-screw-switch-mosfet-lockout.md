@@ -11,11 +11,11 @@ a bought screw switch (mrs-ss1, rated 5 a at 12 v) is the arming switch. it driv
 ## why
 
 - the rocket must be safe if the controller does nothing or does the wrong thing. with the servo rail locked out, the gimbal cannot move while the rocket is being handled on the pad.
-- a bought switch is simpler and more reliable than a custom one, and can be reached through the airframe.
+- a bought, rated switch is preferred over a custom one.
 
 ## other options considered
 
-- switching the whole battery line with a mechanical switch. the mrs-ss1 is rated for the current, but the lockout keeps the flight computer alive for logging.
+none recorded.
 
 ## open questions
 
