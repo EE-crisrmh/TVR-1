@@ -21,3 +21,10 @@ jobs:
           else
             echo "No Python tests yet."
           fi
+
+  firmware-host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run firmware host tests
+        run: make -C software/firmware test
